@@ -1,28 +1,27 @@
 const express = require('express');
+const path = require('path');
 const app = express();
-const port = process.env.PORT || 3000;
+const port = 3000;
 
-// landing
+// statické soubory (css, js, img…)
+app.use(express.static(path.join(__dirname, 'public')));
+
+// ROUTA: homepage → servíruje views/index.html
 app.get('/', (req, res) => {
-  res.send('Nazdar z routy landing');
+    res.sendFile(path.join(__dirname, 'views', 'index.html'));
 });
 
-// weightform
-app.get('/weightform', (req, res) => {
-  res.send('Nazdar z routy weightform');
-});
-
-// showall
+// ROUTA: showall (zatím placeholder)
 app.get('/showall', (req, res) => {
-  res.send('Nazdar z routy showall');
+    res.send('Show all weights – placeholder');
 });
 
-// store
-app.get('/store', (req, res) => {
-  const weight = req.query.weight;
-  res.send(`Nazdar z routy store, weight=${weight}`);
+// ROUTA: weightform → servíruje views/weightform,html
+app.get('/weightform', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'weightform.html'));
 });
 
+// start serveru
 app.listen(port, () => {
-  console.log(`Server běží na http://localhost:${port}`);
+    console.log(`Server running at http://localhost:${port}`);
 });
