@@ -27,11 +27,11 @@ app.get('/weightform', (req, res) => {
 });
 
 // ROUTA: showall  → servíruje views/showall.ejs
-app.get('/showall', (req, res) => {
-    const weights = [66, 77, 88];
+app.get('/showall', async (req, res) => {
+    const result = await pool.query("SELECT kg FROM weight");
+    const weights = result.rows.map(r => r.kg);
     res.render('showall', { weights: weights });
 });
-
 
 // ROUTA: store  → servíruje views/store.ejs
 app.get('/store', (req, res) => {
