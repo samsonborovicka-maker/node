@@ -5,6 +5,8 @@ const port = 3000;
 
 // statické soubory (css, js, img…)
 app.use(express.static(path.join(__dirname, 'public')));
+app.set('view engine', 'ejs');
+
 
 // ROUTA: homepage → servíruje views/index.html
 app.get('/', (req, res) => {
