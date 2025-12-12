@@ -11,14 +11,19 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'index.html'));
 });
 
+// ROUTA: weightform → servíruje views/weightform,html
+app.get('/weightform', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'weightform.html'));
+});
+
 // ROUTA: showall (zatím placeholder)
 app.get('/showall', (req, res) => {
     res.send('Show all weights – placeholder');
 });
 
-// ROUTA: weightform → servíruje views/weightform,html
-app.get('/weightform', (req, res) => {
-    res.sendFile(path.join(__dirname, 'views', 'weightform.html'));
+// ROUTA: store (zatím placeholder)
+app.get('/store', (req, res) => {
+    res.send('store – placeholder');
 });
 
 // start serveru
