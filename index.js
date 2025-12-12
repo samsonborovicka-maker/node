@@ -25,8 +25,10 @@ app.get('/showall', (req, res) => {
 
 // ROUTA: store  → servíruje views/weightform.html
 app.get('/store', (req, res) => {
-    res.sendFile(path.join(__dirname, 'views', 'store.html'));
+    const weight = req.query.weight;
+    res.render('store', { WEIGHT: weight });
 });
+
 
 // start serveru
 app.listen(port, () => {
