@@ -3,6 +3,14 @@ const path = require('path');
 const app = express();
 const port = 3000;
 
+const { Pool } = require('pg');
+
+const pool = new Pool({
+    connectionString: "postgresql://health_5cnc_user:AYpumENKLgHM2yw3gCFQiHNe4GnkbGLA@dpg-d4u4quili9vc7387ebs0-a.frankfurt-postgres.render.com/health_5cnc",
+    ssl: { rejectUnauthorized: false }
+});
+
+
 // statické soubory (css, js, img…)
 app.use(express.static(path.join(__dirname, 'public')));
 app.set('view engine', 'ejs');
