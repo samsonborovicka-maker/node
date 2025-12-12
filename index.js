@@ -18,12 +18,14 @@ app.get('/weightform', (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'weightform.html'));
 });
 
-// ROUTA: showall  → servíruje views/showall.html
+// ROUTA: showall  → servíruje views/showall.ejs
 app.get('/showall', (req, res) => {
-    res.sendFile(path.join(__dirname, 'views', 'showall.html'));
+    const weights = [66, 77, 88];
+    res.render('showall', { weights: weights });
 });
 
-// ROUTA: store  → servíruje views/weightform.html
+
+// ROUTA: store  → servíruje views/store.ejs
 app.get('/store', (req, res) => {
     const weight = req.query.weight;
     res.render('store', { WEIGHT: weight });
