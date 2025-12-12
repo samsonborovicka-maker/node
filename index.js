@@ -34,11 +34,11 @@ app.get('/showall', async (req, res) => {
 });
 
 // ROUTA: store  → servíruje views/store.ejs
-app.get('/store', (req, res) => {
+app.get('/store', async (req, res) => {
     const weight = req.query.weight;
+    await pool.query("INSERT INTO weight (kg) VALUES ($1)", [weight]);
     res.render('store', { WEIGHT: weight });
 });
-
 
 // start serveru
 app.listen(port, () => {
