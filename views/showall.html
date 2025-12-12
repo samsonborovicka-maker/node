@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Your weight</title>
+</head>
+<body>
+<div class=brand><i><h1>WTA</h1></i></div>
+	<nav>
+		<a href="/">Home</a>   
+		<span>Show all</span>  
+		<a href="/weightform">Add new weight</a>
+	</nav>
+	<ul>
+		{% for w in weights %}
+            <li>{{ w }} kg</li>
+        {% endfor %}	</ul>
+</body>
+</html>
